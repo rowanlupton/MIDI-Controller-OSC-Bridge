@@ -11,8 +11,12 @@ class MIDIhandler(Thread):
     def __init__(self):
         with open('settings.json', 'r') as f:
             self.settings = json.load(f)
-        self.inport = mido.open_input('APC mini mk2 0')
-        self.outport = mido.open_output('APC mini mk2 1')
+        try:
+            self.inport = mido.open_input('APC mini mk2 0')
+            self.outport = mido.open_output('APC mini mk2 1')
+        except OSError:
+            print('no device plugged in')
+            quit()
         self.fxrate = 0.2
         self.colorToUpdate = False
 
@@ -336,10 +340,16 @@ class MIDIhandler(Thread):
        
     def run(self):
         self.initColor()
-        listener = Thread(self.listen)
+        listener = Thread(target=self.listen)
         listener.start()
         listener.join()
 
 
-       
+try:
+    app=MIDIhandler()
+    app.run()
+except KeyboardInterrupt, EOFError:
+    print()
+    print('terminating program')
+    print('press ctrl-c again')
         

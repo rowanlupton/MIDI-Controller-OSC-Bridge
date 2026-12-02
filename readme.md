@@ -10,9 +10,11 @@ There's a lot of work that needs to be done; this is the fruit of a few days of 
 [I would do this in a virtualenv]
 pip install from requirements
 copy settings.json.example to settings.json
-open python repl
-import app; midi=app.something
-midi.listen()
+python app.py
 ```
+
+to quit, you'll have to ctrl-c twice.
+
+you've gotta have the midi device plugged in when you start the program.
 
 then you press buttons and things! easy peasy. open eos and set up some subs and color palettes in the indicated slots from the settings file. I'll provide a sample showfile someday to play with, maybe...
