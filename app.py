@@ -19,7 +19,7 @@ class MIDIhandler(Thread):
         ip=self.settings['eos_ip']['value']
         port=self.settings['eos_port']['value']
         self.osc = udp_client.SimpleUDPClient(ip,port,timeout=10)
-        
+
         self.colorToUpdate = False
 
     def reset(self):
@@ -120,6 +120,12 @@ class MIDIhandler(Thread):
             index = note['note']
             self.sendSysExColor(index,index,r,g,b)
 
+    def updateSettingsColor(self,note):
+        color=self.getNoteColor(note)
+        self.settings['colors'][self.colorToUpdate].update(color)
+        self.colorToUpdate=False
+        self.initColor()
+
     def handleCC(self,msg):
         val = self.mapRange(msg.value)
         for control_channel in self.filterInputs('cc', msg.control):
@@ -159,12 +165,6 @@ class MIDIhandler(Thread):
                 case 'control_change':
                     self.handleCC(msg)
                     
-    def updateSettingsColor(self,note):
-        color=self.getNoteColor(note)
-        self.settings['colors'][self.colorToUpdate].update(color)
-        self.colorToUpdate=False
-        self.initColor()
-       
     def run(self):
         self.initColor()
         listener = Thread(target=self.listen)
