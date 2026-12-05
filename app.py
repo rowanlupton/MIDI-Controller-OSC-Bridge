@@ -40,6 +40,7 @@ class MIDIhandler(Thread):
         self.osc=OSCHandler(self.settings)
 
         self.colorToUpdate = False
+        self.shift = False
 
     def reloadSettings(self):
         with open('settings.json', 'r') as f:
@@ -156,23 +157,32 @@ class MIDIhandler(Thread):
         arg=int(arg) # osc arguments have to be int for pythonosc
 
         for note in self.filterInputs('note',msg.note):
-            if 'color' in note:
-                self.updateButtonColor(note,isActive=arg)
+            if 'function' in note:
+                if note['function'] == 'shift':
+                    if arg: self.shift=True
+                    else: self.shift=False
             
-            if 'osc_string' in note :
-                osc_string=note['osc_string']
-                if type(osc_string) is list:
-                    for string in osc_string: self.osc.sendMessage(string,arg=arg)
-                else:
-                    self.osc.sendMessage(osc_string,arg=arg)
+            if not self.shift:
+                if 'color' in note:
+                    self.updateButtonColor(note,isActive=arg)
+                
+                if 'osc_string' in note :
+                    osc_string=note['osc_string']
+                    if type(osc_string) is list:
+                        for string in osc_string: self.osc.sendMessage(string,arg=arg)
+                    else:
+                        self.osc.sendMessage(osc_string,arg=arg)
 
-            if 'update_color' in note:
-                self.colorToUpdate=note['update_color']
-            elif self.colorToUpdate:
-                self.updateSettingsColor(note)
+                if 'update_color' in note:
+                    self.colorToUpdate=note['update_color']
+                elif self.colorToUpdate:
+                    self.updateSettingsColor(note)
+            else:
+                if 'shift_function' in note and note['shift_function'] == 'reloadSettings':
+                    self.reloadSettings()
 
-            if 'function' in note and note['function'] == 'reloadSettings':
-                self.reloadSettings()
+            
+
 
     def listen(self):
         for msg in self.inport:

@@ -724,7 +724,7 @@
         {
             "note": 112,
             "type": "monocolor-button",
-            "function": "reloadSettings"
+            "shift_function": "reloadSettings"
         },
         {
             "note": 113,
@@ -742,25 +742,25 @@
             "note": 116,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/4/fire",
-            "updateColor": "preset4"
+            "update_color": "preset4"
         },
         {
             "note": 117,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/3/fire",
-            "updateColor": "preset3"
+            "update_color": "preset3"
         },
         {
             "note": 118,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/2/fire",
-            "updateColor": "preset2"
+            "update_color": "preset2"
         },
         {
             "note": 119,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/1/fire",
-            "updateColor": "preset1"
+            "update_color": "preset1"
         },
         
         
@@ -770,7 +770,7 @@
         {
             "note": 122,
             "type": "button-noled",
-            "function": "reloadSettings"
+            "function": "shift"
         },
 
 
