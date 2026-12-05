@@ -8,8 +8,8 @@ from threading import Thread
 
 class OSCHandler():
     def __init__(self,settings):
-        ip=settings['eos_ip']['value']
-        port=settings['eos_port']['value']
+        ip=settings['osc_ip']['value']
+        port=settings['osc_rx_port']['value']
 
         self.osc = udp_client.SimpleUDPClient(ip,port,timeout=10)
 
@@ -30,9 +30,11 @@ class MIDIhandler(Thread):
 
         self.inport = False
         while not self.inport:
+            inport=self.settings['midi_inport']['value']
+            outport=self.settings['midi_outport']['value']
             try:
-                self.inport = mido.open_input('APC mini mk2 0')
-                self.outport = mido.open_output('APC mini mk2 1')
+                self.inport = mido.open_input(inport)
+                self.outport = mido.open_output(outport)
             except OSError:
                 print('no device plugged in')
                 time.sleep(1)

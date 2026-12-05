@@ -1,11 +1,17 @@
 {
-    "eos_ip": {
+    "osc_ip": {
 	"value": "127.0.0.1",
 	"descr": "ip address of your eos console"
     },
-    "eos_port": {
+    "osc_rx_port": {
 	"value": 8000,
 	"descr": "UDP RX port of your eos console"
+    },
+    "midi_inport": {
+        "value": "APC mini mk2 0"
+    },
+    "midi_outport": {
+        "value": "APC mini mk2 1"
     },
     "pad_row": 8,
     "pad_col": 8,
