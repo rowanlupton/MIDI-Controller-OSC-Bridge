@@ -614,7 +614,8 @@
             "type": "rgb-pad",
             "color": "pink-desat",
             "osc_string": "/eos/cp/16"
-        },{  
+        },
+        {  
             "note": 56,
             "type": "rgb-pad",
             "color": "red",
