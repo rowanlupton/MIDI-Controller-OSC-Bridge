@@ -7,680 +7,811 @@
 	"value": 8000,
 	"descr": "UDP RX port of your eos console"
     },
-    "input_value": {
-	"value": 57,
-	"descr": "input value to listen for"
-    },
-    "osc_out": {
-	"value": "/eos/fader/1/2/fire",
-	"descr": "osc string to send on keypress"
-    },
-    "osc_arg": {
-	"value": 1,
-	"descr": "osc argument to send with the string"
-    },
+    "pad_row": 8,
+    "pad_col": 8,
 
     "colors": {
         "unused": {
             "active": {
-                "red": 0,
-                "green": 0,
-                "blue": 0
+                "r": 0,
+                "g": 0,
+                "b": 0
             },
             "inactive": {
-                "red": 0,
-                "green": 0,
-                "blue": 0
+                "r": 0,
+                "g": 0,
+                "b": 0
             }
         },
         "preset1": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 100,
-                "green": 100,
-                "blue": 100
+                "r": 100,
+                "g": 100,
+                "b": 100
             }
         },
         "preset2": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 100,
-                "green": 100,
-                "blue": 100
+                "r": 100,
+                "g": 100,
+                "b": 100
             }
         },
         "preset3": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 100,
-                "green": 100,
-                "blue": 100
+                "r": 100,
+                "g": 100,
+                "b": 100
             }
         },
         "preset4": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 100,
-                "green": 100,
-                "blue": 100
+                "r": 100,
+                "g": 100,
+                "b": 100
             }
         },
         "red": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 0,
-                "blue": 0
+                "r": 255,
+                "g": 0,
+                "b": 0
             }
         },
         "orange": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 155,
-                "blue": 0
+                "r": 255,
+                "g": 155,
+                "b": 0
             }
         },
         "yellow": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 255,
-                "blue": 0
+                "r": 255,
+                "g": 255,
+                "b": 0
             }
         },
         "green": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 0,
-                "green": 255,
-                "blue": 0
+                "r": 0,
+                "g": 255,
+                "b": 0
             }
         },
         "cyan": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 0,
-                "green": 255,
-                "blue": 255
+                "r": 0,
+                "g": 255,
+                "b": 255
             }
         },
         "blue": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 0,
-                "green": 0,
-                "blue": 255
+                "r": 0,
+                "g": 0,
+                "b": 255
             }
         },
         "purple": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 155,
-                "green": 0,
-                "blue": 255
+                "r": 155,
+                "g": 0,
+                "b": 255
             }
         },
         "pink": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 0,
-                "blue": 100
+                "r": 255,
+                "g": 0,
+                "b": 100
             }
         },
         "red-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 80,
-                "blue": 80
+                "r": 255,
+                "g": 80,
+                "b": 80
             }
         },
         "orange-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 155,
-                "blue": 80
+                "r": 255,
+                "g": 155,
+                "b": 80
             }
         },
         "yellow-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 255,
-                "blue": 80
+                "r": 255,
+                "g": 255,
+                "b": 80
             }
         },
         "green-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 80,
-                "green": 255,
-                "blue": 80
+                "r": 80,
+                "g": 255,
+                "b": 80
             }
         },
         "cyan-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 80,
-                "green": 255,
-                "blue": 255
+                "r": 80,
+                "g": 255,
+                "b": 255
             }
         },
         "blue-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 80,
-                "green": 80,
-                "blue": 255
+                "r": 80,
+                "g": 80,
+                "b": 255
             }
         },
         "purple-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 155,
-                "green": 80,
-                "blue": 255
+                "r": 155,
+                "g": 80,
+                "b": 255
             }
         },
         "pink-desat": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 80,
-                "blue": 100
+                "r": 255,
+                "g": 80,
+                "b": 100
             }
         },
         "tungsten": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 255,
-                "green": 180,
-                "blue": 45
+                "r": 255,
+                "g": 180,
+                "b": 45
             }
         },
         "cool white": {
             "active": {
-                "red": 150,
-                "green": 150,
-                "blue": 150
+                "r": 150,
+                "g": 150,
+                "b": 150
             },
             "inactive": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             }
         },
         "black": {
             "active": {
-                "red": 255,
-                "green": 255,
-                "blue": 255
+                "r": 255,
+                "g": 255,
+                "b": 255
             },
             "inactive": {
-                "red": 100,
-                "green": 100,
-                "blue": 100
+                "r": 100,
+                "g": 100,
+                "b": 100
             }
         }
         
         
     },
     
-    "inputs": {
-        "main": [
-            [
-                {  
-                    "color": "red",
-                    "osc_string": "/eos/cp/1"
-                },
-                {                    
-                    "color": "orange",
-                    "osc_string": "/eos/cp/2"
-                },
-                {                    
-                    "color": "yellow",
-                    "osc_string": "/eos/cp/3"
-                },
-                {                    
-                    "color": "green",
-                    "osc_string": "/eos/cp/4"
-                },
-                {                    
-                    "color": "cyan",
-                    "osc_string": "/eos/cp/5"
-                },
-                {                    
-                    "color": "blue",
-                    "osc_string": "/eos/cp/6"
-                },
-                {                    
-                    "color": "purple",
-                    "osc_string": "/eos/cp/7"
-                },
-                {                    
-                    "color": "pink",
-                    "osc_string": "/eos/cp/8"
-                }
-            ],
-            [
-                {                    
-                    "color": "red-desat",
-                    "osc_string": "/eos/cp/9"
-                },
-                {                    
-                    "color": "orange-desat",
-                    "osc_string": "/eos/cp/10"
-                },
-                {                    
-                    "color": "yellow-desat",
-                    "osc_string": "/eos/cp/11"
-                },
-                {                    
-                    "color": "green-desat",
-                    "osc_string": "/eos/cp/12"
-                },
-                {                    
-                    "color": "cyan-desat",
-                    "osc_string": "/eos/cp/13"
-                },
-                {                    
-                    "color": "blue-desat",
-                    "osc_string": "/eos/cp/14"
-                },
-                {                    
-                    "color": "purple-desat",
-                    "osc_string": "/eos/cp/15"
-                },
-                {                    
-                    "color": "pink-desat",
-                    "osc_string": "/eos/cp/16"
-                }
-            ],
-            [
-                {                    
-                    "color": "tungsten",
-                    "osc_string": "/eos/cp/17"
-                },
-                {                    
-                    "color": "cool white",
-                    "osc_string": "/eos/cp/18"
-                },
-                {                    
-                    "color": "black",
-                    "osc_string": "/eos/cp/19"
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                }
-            ],
-            [
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                }
-            ],
-            [
-                {                    
-                    "color": "preset4",
-                    "osc_string": "/eos/sub/4/fire"
-                },
-                {                    
-                    "color": "preset4",
-                    "osc_string": "/eos/sub/14/fire"
-                },
-                {                    
-                    "color": "preset4",
-                    "osc_string": "/eos/sub/24/fire"
-                },
-                {                    
-                    "color": "preset4",
-                    "osc_string": "/eos/sub/34/fire"
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "cool white",
-                    "osc_string": "/eos/macro/4/fire",
-                    "updateColor": "preset4"
-                }
-            ],
-            [
-                {                    
-                    "color": "preset3",
-                    "osc_string": "/eos/sub/3/fire"
-                },
-                {                    
-                    "color": "preset3",
-                    "osc_string": "/eos/sub/13/fire"
-                },
-                {                    
-                    "color": "preset3",
-                    "osc_string": "/eos/sub/23/fire"
-                },
-                {                    
-                    "color": "preset3",
-                    "osc_string": "/eos/sub/33/fire"
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {                    
-                    "color": "cool white",
-                    "osc_string": "/eos/macro/3/fire",
-                    "updateColor": "preset3"
-                }
-            ],
-            [
-                {
-                    "color": "preset2",
-                    "osc_string": "/eos/sub/2/fire"
-                },
-                {
-                    "color": "preset2",
-                    "osc_string": "/eos/sub/12/fire"
-                },
-                {
-                    "color": "preset2",
-                    "osc_string": "/eos/sub/22/fire"
-                },
-                {
-                    "color": "preset2",
-                    "osc_string": "/eos/sub/24/fire"
-                },
-                {
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {
-                    "color": "cool white",
-                    "osc_string": "/eos/macro/2/fire",
-                    "updateColor": "preset2"
-                }
-            ],
-            [
-                {
-                    "color": "preset1",
-                    "osc_string": "/eos/sub/1/fire"
-                },
-                {
-                    "color": "preset1",
-                    "osc_string": "/eos/sub/11/fire"
-                },
-                {
-                    "color": "preset1",
-                    "osc_string": "/eos/sub/21/fire"
-                },
-                {
-                    "color": "preset1",
-                    "osc_string": "/eos/sub/31/fire"
-                },
-                {
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {
-                    "color": "unused",
-                    "osc_string": ""
-                },
-                {
-                    "color": "cool white",
-                    "osc_string": "/eos/macro/1/fire",
-                    "updateColor": "preset1"
-                }
+
+
+
+
+    "inputs": [
+        {
+            "note": 0,
+            "type": "rgb-pad",
+            "color": "preset1",
+            "osc_string": "/eos/sub/1/fire"
+        },
+        {
+            "note": 1,
+            "type": "rgb-pad",
+            "color": "preset1",
+            "osc_string": "/eos/sub/11/fire"
+        },
+        {
+            "note": 2,
+            "type": "rgb-pad",
+            "color": "preset1",
+            "osc_string": "/eos/sub/21/fire"
+        },
+        {
+            "note": 3,
+            "type": "rgb-pad",
+            "color": "preset1",
+            "osc_string": "/eos/sub/31/fire"
+        },
+        {
+            "note": 4,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 5,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 6,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 7,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 8,
+            "type": "rgb-pad",
+            "color": "preset2",
+            "osc_string": "/eos/sub/2/fire"
+        },
+        {
+            "note": 9,
+            "type": "rgb-pad",
+            "color": "preset2",
+            "osc_string": "/eos/sub/12/fire"
+        },
+        {
+            "note": 10,
+            "type": "rgb-pad",
+            "color": "preset2",
+            "osc_string": "/eos/sub/22/fire"
+        },
+        {
+            "note": 11,
+            "type": "rgb-pad",
+            "color": "preset2",
+            "osc_string": "/eos/sub/32/fire"
+        },
+        {
+            "note": 12,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 13,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 14,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 15,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 16,
+            "type": "rgb-pad",
+            "color": "preset3",
+            "osc_string": "/eos/sub/3/fire"
+        },
+        {                    
+            "note": 17,
+            "type": "rgb-pad",
+            "color": "preset3",
+            "osc_string": "/eos/sub/13/fire"
+        },
+        {                    
+            "note": 18,
+            "type": "rgb-pad",
+            "color": "preset3",
+            "osc_string": "/eos/sub/23/fire"
+        },
+        {                    
+            "note": 19,
+            "type": "rgb-pad",
+            "color": "preset3",
+            "osc_string": "/eos/sub/33/fire"
+        },
+        {                    
+            "note": 20,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 21,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 22,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 23,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 24,
+            "type": "rgb-pad",
+            "color": "preset4",
+            "osc_string": "/eos/sub/4/fire"
+        },
+        {                    
+            "note": 25,
+            "type": "rgb-pad",
+            "color": "preset4",
+            "osc_string": "/eos/sub/14/fire"
+        },
+        {                    
+            "note": 26,
+            "type": "rgb-pad",
+            "color": "preset4",
+            "osc_string": "/eos/sub/24/fire"
+        },
+        {                    
+            "note": 27,
+            "type": "rgb-pad",
+            "color": "preset4",
+            "osc_string": "/eos/sub/34/fire"
+        },
+        {                    
+            "note": 28,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 29,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 30,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {
+            "note": 31,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 32,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 33,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 34,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 35,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 36,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 37,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 38,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 39,
+            "type": "rgb-pad",
+            "color": "unused"            
+        },
+        {                    
+            "note": 40,
+            "type": "rgb-pad",
+            "color": "tungsten",
+            "osc_string": "/eos/cp/17"
+        },
+        {                    
+            "note": 41,
+            "type": "rgb-pad",
+            "color": "cool white",
+            "osc_string": "/eos/cp/18"
+        },
+        {                    
+            "note": 42,
+            "type": "rgb-pad",
+            "color": "black",
+            "osc_string": "/eos/cp/19"
+        },
+        {                    
+            "note": 43,
+            "type": "rgb-pad",
+            "color": "unused"
+        },
+        {                    
+            "note": 44,
+            "type": "rgb-pad",
+            "color": "unused"
+        },
+        {                    
+            "note": 45,
+            "type": "rgb-pad",
+            "color": "unused"
+        },
+        {                    
+            "note": 46,
+            "type": "rgb-pad",
+            "color": "unused"
+        },
+        {                    
+            "note": 47,
+            "type": "rgb-pad",
+            "color": "unused"
+    },
+        {                    
+            "note": 48,
+            "type": "rgb-pad",
+            "color": "red-desat",
+            "osc_string": "/eos/cp/9"
+        },
+        {                    
+            "note": 49,
+            "type": "rgb-pad",
+            "color": "orange-desat",
+            "osc_string": "/eos/cp/10"
+        },
+        {                    
+            "note": 50,
+            "type": "rgb-pad",
+            "color": "yellow-desat",
+            "osc_string": "/eos/cp/11"
+        },
+        {                    
+            "note": 51,
+            "type": "rgb-pad",
+            "color": "green-desat",
+            "osc_string": "/eos/cp/12"
+        },
+        {                    
+            "note": 52,
+            "type": "rgb-pad",
+            "color": "cyan-desat",
+            "osc_string": "/eos/cp/13"
+        },
+        {                    
+            "note": 53,
+            "type": "rgb-pad",
+            "color": "blue-desat",
+            "osc_string": "/eos/cp/14"
+        },
+        {                    
+            "note": 54,
+            "type": "rgb-pad",
+            "color": "purple-desat",
+            "osc_string": "/eos/cp/15"
+        },
+        {                    
+            "note": 55,
+            "type": "rgb-pad",
+            "color": "pink-desat",
+            "osc_string": "/eos/cp/16"
+        },{  
+            "note": 56,
+            "type": "rgb-pad",
+            "color": "red",
+            "osc_string": "/eos/cp/1"
+        },
+        {                    
+            "note": 57,
+            "type": "rgb-pad",
+            "color": "orange",
+            "osc_string": "/eos/cp/2"
+        },
+        {                    
+            "note": 58,
+            "type": "rgb-pad",
+            "color": "yellow",
+            "osc_string": "/eos/cp/3"
+        },
+        {                    
+            "note": 59,
+            "type": "rgb-pad",
+            "color": "green",
+            "osc_string": "/eos/cp/4"
+        },
+        {                    
+            "note": 60,
+            "type": "rgb-pad",
+            "color": "cyan",
+            "osc_string": "/eos/cp/5"
+        },
+        {                    
+            "note": 61,
+            "type": "rgb-pad",
+            "color": "blue",
+            "osc_string": "/eos/cp/6"
+        },
+        {                    
+            "note": 62,
+            "type": "rgb-pad",
+            "color": "purple",
+            "osc_string": "/eos/cp/7"
+        },
+        {                    
+            "note": 63,
+            "type": "rgb-pad",
+            "color": "pink",
+            "osc_string": "/eos/cp/8"
+        },
+        
+
+
+        
+        
+        {
+            "note": 100,
+            "type": "monocolor-button",
+            "osc_string": [
+                "/eos/sub/1001/fire",
+                "/eos/sub/1002/fire"
             ]
-        ], 
-        "side": [
-            {
-                "osc_string": ""
-            },
-            {
-                "osc_string": ""
-            },
-            {
-                "osc_string": ""
-            },
-            {
-                "osc_string": ""
-            },
-            {
-                "osc_string": ""
-            },
-            {
-                "osc_string": ""
-            },
-            {
-                "osc_string": ""
-            },
-            {
-                "osc_string": ""
-            }
-        ],
-        "bottom": [
-            {
-                "osc_string": [
-                    "/eos/sub/1001",
-                    "/eos/sub/1002"
-                ]
-            },
-            {
-                "osc_string": [
-                    "/eos/sub/1004",
-                    "/eos/sub/1005",
-                    "/eos/sub/1006",
-                    "/eos/sub/1007"
-                ]
-            },
-            {
-                "osc_string": [
-                    "/eos/sub/1003"
-                ]
-            },
-            {
-                "osc_string": [
-                    "/eos/sub/1008"
-                ]
-            },
-            {
-                "osc_string": null
-            },
-            {
-                "osc_string": null
-            },
-            {
-                "osc_string": null
-            },
-            {
-                "osc_string": null
-            }
-        ],
-        "faders": [
-            {
-                "index": "48",
-                "osc_string": [
-                    "/eos/sub/1001",
-                    "/eos/sub/1002"
-                ]
-            },
-            {
-                "index": "49",
-                "osc_string": [
-                    "/eos/sub/1004",
-                    "/eos/sub/1005",
-                    "/eos/sub/1006",
-                    "/eos/sub/1007"
-                ]
-            },
-            {
-                "index": "50",
-                "osc_string": "eos/sub/1003"
-            },
-            {
-                "index": "51",
-                "osc_string": "/eos/sub/1008"
-            }
-        ]
-    }  
+        },
+        {
+            "note": 101,
+            "type": "monocolor-button",
+            "osc_string": [
+                "/eos/sub/1004/fire",
+                "/eos/sub/1005/fire",
+                "/eos/sub/1006/fire",
+                "/eos/sub/1007/fire"
+            ]
+        },
+        {
+            "note": 102,
+            "type": "monocolor-button",
+            "osc_string": [
+                "/eos/sub/1003/fire"
+            ]
+        },
+        {
+            "note": 103,
+            "type": "monocolor-button",
+            "osc_string": [
+                "/eos/sub/1008/fire"
+            ]
+        },
+        {
+            "note": 104,
+            "type": "monocolor-button"
+        },
+        {
+            "note": 105,
+            "type": "monocolor-button"
+        },
+        {
+            "note": 106,
+            "type": "monocolor-button"
+        },
+        {
+            "note": 107,
+            "type": "monocolor-button"
+        },
+
+
+
+
+
+        {
+            "note": 112,
+            "type": "monocolor-button"            
+        },
+        {
+            "note": 113,
+            "type": "monocolor-button"
+        },
+        {
+            "note": 114,
+            "type": "monocolor-button"
+        },
+        {
+            "note": 115,
+            "type": "monocolor-button"
+        },
+        {
+            "note": 116,
+            "type": "monocolor-button",
+            "osc_string": "/eos/macro/4/fire",
+            "updateColor": "preset4"
+        },
+        {
+            "note": 117,
+            "type": "monocolor-button",
+            "osc_string": "/eos/macro/3/fire",
+            "updateColor": "preset3"
+        },
+        {
+            "note": 118,
+            "type": "monocolor-button",
+            "osc_string": "/eos/macro/2/fire",
+            "updateColor": "preset2"
+        },
+        {
+            "note": 119,
+            "type": "monocolor-button",
+            "osc_string": "/eos/macro/1/fire",
+            "updateColor": "preset1"
+        },
+
+
+
+
+
+        {
+            "cc": 48,
+            "type": "fader",
+            "osc_string": [
+                "/eos/sub/1001",
+                "/eos/sub/1002"
+            ]
+        },
+        {
+            "cc": 49,
+            "type": "fader",
+            "osc_string": [
+                "/eos/sub/1004",
+                "/eos/sub/1005",
+                "/eos/sub/1006",
+                "/eos/sub/1007"
+            ]
+        },
+        {
+            "cc": 50,
+            "type": "fader",
+            "osc_string": "eos/sub/1003"
+        },
+        {
+            "cc": 51,
+            "type": "fader",
+            "osc_string": "/eos/sub/1008"
+        },
+        {
+            "cc": 52,
+            "type": "fader"
+        },
+        {
+            "cc": 53,
+            "type": "fader"
+        },
+        {
+            "cc": 54,
+            "type": "fader"
+        },
+        {
+            "cc": 55,
+            "type": "fader"
+        },
+        {
+            "cc": 56,
+            "type": "fader"
+        }
+    ]
 } 
