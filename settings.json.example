@@ -742,25 +742,33 @@
             "note": 116,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/4/fire",
-            "update_color": "preset4"
+            "update_color": "preset4",
+            "function": "toggleFlash",
+            "flash": 0
         },
         {
             "note": 117,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/3/fire",
-            "update_color": "preset3"
+            "update_color": "preset3",
+            "function": "toggleFlash",
+            "flash": 0
         },
         {
             "note": 118,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/2/fire",
-            "update_color": "preset2"
+            "update_color": "preset2",
+            "function": "toggleFlash",
+            "flash": 0
         },
         {
             "note": 119,
             "type": "monocolor-button",
             "osc_string": "/eos/macro/1/fire",
-            "update_color": "preset1"
+            "update_color": "preset1",
+            "function": "toggleFlash",
+            "flash": 0
         },
         
         

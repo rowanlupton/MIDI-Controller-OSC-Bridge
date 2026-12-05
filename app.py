@@ -137,6 +137,14 @@ class MIDIhandler(Thread):
             index = note['note']
             self.sendSysExColor(index,index,r,g,b)
 
+    def toggleFlash(self,note):
+        # no need to operate on the "flash" variable in the main settings
+        # this function simply reverses the basic settings
+        # ** currently the program ignore `"flash": 1`, but we'll add the functionality
+        index=note['note']
+        if not note['flash']: self.sendNote(0,index,2)
+        else: self.sendNote(0,index,1)
+
     def updateSettingsColor(self,note):
         color=self.getNoteColor(note)
         self.settings['colors'][self.colorToUpdate].update(color)
@@ -158,9 +166,13 @@ class MIDIhandler(Thread):
 
         for note in self.filterInputs('note',msg.note):
             if 'function' in note:
-                if note['function'] == 'shift':
-                    if arg: self.shift=True
-                    else: self.shift=False
+                match note['function']:
+                    case 'shift':
+                        if arg: self.shift=True
+                        else: self.shift=False
+                    case 'toggleFlash':
+                        self.toggleFlash(note)
+
             
             if not self.shift:
                 if 'color' in note:
@@ -180,9 +192,6 @@ class MIDIhandler(Thread):
             else:
                 if 'shift_function' in note and note['shift_function'] == 'reloadSettings':
                     self.reloadSettings()
-
-            
-
 
     def listen(self):
         for msg in self.inport:
