@@ -1,6 +1,5 @@
 import json
 import mido
-import time
 from pythonosc import udp_client
 from threading import Thread
 
@@ -17,20 +16,11 @@ class MIDIhandler(Thread):
         except OSError:
             print('no device plugged in')
             quit()
-        self.fxrate = 0.2
-        self.colorToUpdate = False
-
         ip=self.settings['eos_ip']['value']
         port=self.settings['eos_port']['value']
-
         self.osc = udp_client.SimpleUDPClient(ip,port,timeout=10)
-
-        #introduce ourselves to the device
-        self.outport.send(mido.Message.from_bytes([0xF0, 0x47, 0x7F, 0x4F, 0x60, 0x00, 0x04, 0x00, 0x00, 0x01, 0x00, 0xF7]))
-
-        # Thread.__init__(self)
-        # self.daemon = True
-        # self.start()
+        
+        self.colorToUpdate = False
 
     def reset(self):
         self.outport.send(mido.Message.from_bytes([0xF0, 0x47, 0x7F, 0x4F, 0x60, 0x00, 0x04, 0x00, 0x00, 0x01, 0x00, 0xF7]))
@@ -174,118 +164,6 @@ class MIDIhandler(Thread):
         self.settings['colors'][self.colorToUpdate].update(color)
         self.colorToUpdate=False
         self.initColor()
-
-    # def listenFXRate(self,faderIndex=56):
-    #     # set the sleep time based on a fader level
-    #     for msg in self.inport:
-    #         # print('msg:',msg)
-    #         if msg.is_cc():
-    #             # print('control:',msg.control)
-    #             # print('value:',msg.value)
-    #             match msg.control:
-    #                 case faderIndex:
-    #                     # print(faderIndex)
-    #                     self.fxrate=msg.value
-
-    # def cycle(self):
-    #     with open('settings.json', 'r') as f:
-    #         settings = json.load(f)
-         
-    #     while True:
-    #         for i, row in enumerate(settings['inputs']['main']):
-    #             for j, button in enumerate(row):
-    #                 # print ('row: '+str(i)+', col: '+str(j))
-    #                 # print('button: '+str(row))
-    #                 note = i*8 + j
-    #                 self.sendSysExColor(self.outport, note, note, 255,60,80)
-    #                 # time.sleep(0.02)
-
-    #         for i, row in enumerate(settings['inputs']['main']):
-    #             for j, button in enumerate(row):
-    #                 # print ('row: '+str(i)+', col: '+str(j))
-    #                 # print('button: '+str(row))
-    #                 note = i*8 + j
-    #                 self.sendSysExColor(self.outport, note, note, 0,0,0)
-    #                 # time.sleep(0.02)
-
-    # def cycleDiagonal(self, rgb=[255,255,255], rgb2=[0,0,0], rgb3=[0,0,0], loop=False):
-    #     setfxRate=Thread(target=self.listenFXRate)
-    #     setfxRate.start()
-
-    #     match rgb:
-    #         case dict():
-    #             r = rgb['r']
-    #             g = rgb['g']
-    #             b = rgb['b']
-    #         case list():
-    #             r = rgb[0]
-    #             g = rgb[1]
-    #             b = rgb[2]
-    #         case _:
-    #             print('not an accepted value for rgb')
-
-    #     match rgb2:
-    #         case dict():
-    #             r2 = rgb2['r']
-    #             g2 = rgb2['g']
-    #             b2 = rgb2['b']
-    #         case list():
-    #             r2 = rgb2[0]
-    #             g2 = rgb2[1]
-    #             b2 = rgb2[2]
-    #         case _:
-    #             print('not an accepted value for rgb2')
-
-    #     match rgb3:
-    #         case dict():
-    #             r3 = rgb3['r']
-    #             g3 = rgb3['g']
-    #             b3 = rgb3['b']
-    #         case list():
-    #             r3 = rgb3[0]
-    #             g3 = rgb3[1]
-    #             b3 = rgb3[2]
-    #         case _:
-    #             print('not an accepted value for rgb3')
-
-    #     noteArr = []
-    #     # print('init noteArr:',noteArr)
-
-    #     rowLen=len(self.settings['inputs']['main'])
-    #     # print('rowLen:',rowLen)
-    #     numOfButtons=len(self.settings['inputs']['main'][0])*rowLen
-    #     # print('numOfButtons:',numOfButtons)
-
-    #     noteArrPrev = []
-    #     noteArrPrevPrev = []
-        
-    #     while True:
-    #         for i in range(0,rowLen*2-2):
-    #             # print('i:',i)
-
-    #             noteArr = []
-
-    #             for j in range(i%7,numOfButtons,7):
-    #                 # print('j:',j)
-    #                 noteArr.append(j%64)
-    #             # print('noteArr:',noteArr)8
-    #             self.sendSysExColor(noteArr,noteArr,r,g,b)
-    #             if len(noteArrPrev):
-    #                 self.sendSysExColor(noteArrPrev,noteArrPrev,r2,g2,b2)
-    #             if len(noteArrPrevPrev):
-    #                 self.sendSysExColor(noteArrPrevPrev,noteArrPrevPrev,r3,g3,b3)
-
-    #             noteArrPrevPrev=noteArrPrev
-    #             noteArrPrev=noteArr
-
-    #             rate = self.mapRange(self.fxrate, 0, 127, 0.8, 0.02)
-
-    #             time.sleep(rate)
-    #             # time.sleep(0.1)
-    #             # input('enter to continue')
-
-    #         if (not loop): break
-    #     # setfxRate.join()
        
     def run(self):
         self.initColor()
