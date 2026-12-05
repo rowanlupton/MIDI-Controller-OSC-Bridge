@@ -25,6 +25,9 @@ class OSCHandler():
 
 class MIDIhandler(Thread):
     def __init__(self):
+        self.loadSettings()
+
+    def loadSettings(self):
         with open('settings.json', 'r') as f:
             self.settings = json.load(f)
 
@@ -45,8 +48,7 @@ class MIDIhandler(Thread):
         self.shift = False
 
     def reloadSettings(self):
-        with open('settings.json', 'r') as f:
-            self.settings = json.load(f)
+        self.loadSettings()
         self.initColor()
 
     def reset(self):
