@@ -1,5 +1,6 @@
 import json
 import mido
+import time
 from pythonosc import udp_client
 from threading import Thread
 
@@ -26,12 +27,16 @@ class MIDIhandler(Thread):
     def __init__(self):
         with open('settings.json', 'r') as f:
             self.settings = json.load(f)
-        try:
-            self.inport = mido.open_input('APC mini mk2 0')
-            self.outport = mido.open_output('APC mini mk2 1')
-        except OSError:
-            print('no device plugged in')
-            quit()
+
+        self.inport = False
+        while not self.inport:
+            try:
+                self.inport = mido.open_input('APC mini mk2 0')
+                self.outport = mido.open_output('APC mini mk2 1')
+            except OSError:
+                print('no device plugged in')
+                time.sleep(1)
+        
         self.osc=OSCHandler(self.settings)
 
         self.colorToUpdate = False
@@ -172,10 +177,10 @@ class MIDIhandler(Thread):
     def listen(self):
         for msg in self.inport:
             match msg.type:
-                case 'note_on':
-                    self.handleNoteIn(msg,arg=1)
-                case 'note_off':
-                    self.handleNoteIn(msg,arg=0)
+                case 'note_on' | 'note_off':
+                    arg=0
+                    if msg.type=='note_on': arg=1
+                    self.handleNoteIn(msg,arg)
                 case 'control_change':
                     self.handleCC(msg)
                     

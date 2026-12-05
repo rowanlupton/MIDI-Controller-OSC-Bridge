@@ -762,6 +762,16 @@
             "osc_string": "/eos/macro/1/fire",
             "updateColor": "preset1"
         },
+        
+        
+        
+        
+        
+        {
+            "note": 122,
+            "type": "button-noled",
+            "function": "reloadSettings"
+        },
 
 
 
