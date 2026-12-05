@@ -49,20 +49,11 @@ class MIDIhandler(Thread):
         # rewrite this to be more generic than just color?
         # that being said: color is the primary reason to mess around with sysex here...
 
-        # print('======START=====')
-        # rgb = [r,g,b]
-        # print(rgb)
-        # rgb=map(int,rgb)
-        # print(rgb)
-        # rgb=list(rgb)
-        # print(rgb)
-        # print(type(rgb))
-        # print(type(rgb[0]))
-        # r,g,b=rgb
-        # print('r:',r)
-        # print(type(rgb))
-              
-        r,g,b=list(map(int,[r,g,b]))
+        # make sure they're all integers
+        try:
+            r,g,b=list(map(int,[r,g,b]))
+        except:
+            print('cannot send non-numbers via sysex. integer conversion failed')
         
         match noteStart:
             case int():
@@ -97,32 +88,31 @@ class MIDIhandler(Thread):
             print('msg:',msg)
             print('arg:',arg)
 
-    def filter_inputs(self,key,value=None):
+    def filterInputs(self,key,value):
         notes = []
         for n in self.settings['inputs']:
             if key in n:
-                if value:
-                    if value not in n:
-                        break
-                    notes.append(n)
-
+                if n[key] == value: notes.append(n)
         return notes
 
     def getNoteColor(self,note):
-        color = self.settings['inputs'][note]['color']
-        color = self.settings['colors'][color]
-        return color
+        return self.settings['colors'][note['color']]
+
+    def getRGB(self,color):
+        rgb=['r','g','b']
+        for i, key in enumerate(rgb):
+            rgb[i] = color[key]
+
+        return rgb
 
     def initColor(self):
-        colors = self.settings['colors']
-
-        for note in [b for b in self.settings['inputs'] if b['type']=="rgb-pad"]:
+        for note in [b for b in self.filterInputs('type','rgb-pad')]:
             index=note['note']
-            r,g,b = list(map(lambda key: colors[note['color']]['inactive'][key], ['r','g','b']))
+            r,g,b = self.getRGB(self.getNoteColor(note)['inactive'])
             
             self.sendSysExColor(index,index,r,g,b)
 
-        for note in [b for b in self.settings['inputs'] if b['type']=="monocolor-button"]:
+        for note in [b for b in self.filterInputs('type','monocolor-button')]:
             index=note['note']
             if 'osc_string' in note and note['osc_string']:
                 self.sendNote(0,index,127)
@@ -131,18 +121,18 @@ class MIDIhandler(Thread):
 
     def updateButtonColor(self,note,isActive):
         if note['color'] != 'unused':
-            color = self.settings['colors'][note['color']]
             if isActive:
-                color = color['active']
+                isActive='active'
             else:
-                color = color['inactive']
-
-            r,g,b = list(map(lambda key: self.settings['colors'][note['color']]['inactive'][key], ['r','g','b']))
-            self.sendSysExColor(note,note,r,g,b)
+                isActive='inactive'
+                
+            r,g,b = self.getRGB(self.getNoteColor(note)[isActive])
+            index = note['note']
+            self.sendSysExColor(index,index,r,g,b)
 
     def handleCC(self,msg):
         val = self.mapRange(msg.value)
-        for control_channel in [b for b in self.settings['inputs'] if 'cc' in b and b['cc'] == msg.control]:
+        for control_channel in self.filterInputs('cc', msg.control):
             if 'osc_string' in control_channel:
                 if type(control_channel['osc_string']) == list:
                     for string in control_channel['osc_string']:
@@ -153,9 +143,10 @@ class MIDIhandler(Thread):
     def handleNoteIn(self,msg,arg):
         arg=int(arg) # osc arguments have to be int for pythonosc
 
-        for note in [b for b in self.settings['inputs'] if 'note' in b and b['note']==msg.note]:
+        for note in self.filterInputs('note',msg.note):
             if 'color' in note:
                 self.updateButtonColor(note,isActive=arg)
+            
             if 'osc_string' in note :
                 osc_string=note['osc_string']
                 if type(osc_string) is list:
@@ -166,7 +157,7 @@ class MIDIhandler(Thread):
             if 'updateColor' in note:
                 self.colorToUpdate=note['updateColor']
             elif self.colorToUpdate:
-                self.updateSettingsColor(msg.note)
+                self.updateSettingsColor(note)
 
     def listen(self):
         for msg in self.inport:
