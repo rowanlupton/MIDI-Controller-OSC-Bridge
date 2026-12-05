@@ -166,8 +166,8 @@ class MIDIhandler(Thread):
                 else:
                     self.osc.sendMessage(osc_string,arg=arg)
 
-            if 'updateColor' in note:
-                self.colorToUpdate=note['updateColor']
+            if 'update_color' in note:
+                self.colorToUpdate=note['update_color']
             elif self.colorToUpdate:
                 self.updateSettingsColor(note)
 
