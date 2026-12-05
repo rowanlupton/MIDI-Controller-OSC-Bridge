@@ -5,6 +5,22 @@ from threading import Thread
 
 
 
+class OSCHandler():
+    def __init__(self,settings):
+        ip=settings['eos_ip']['value']
+        port=settings['eos_port']['value']
+
+        self.osc = udp_client.SimpleUDPClient(ip,port,timeout=10)
+
+    def sendMessage(self, msg, arg=0):
+        try:
+            self.osc.send_message(msg,arg)
+        except:
+            print('sendOSC() encountered an error.')
+            print('msg:',msg)
+            print('arg:',arg)
+
+
 
 class MIDIhandler(Thread):
     def __init__(self):
@@ -16,10 +32,8 @@ class MIDIhandler(Thread):
         except OSError:
             print('no device plugged in')
             quit()
-        ip=self.settings['eos_ip']['value']
-        port=self.settings['eos_port']['value']
-        self.osc = udp_client.SimpleUDPClient(ip,port,timeout=10)
-
+        self.osc=OSCHandler(self.settings)
+        
         self.colorToUpdate = False
 
     def reset(self):
@@ -69,14 +83,6 @@ class MIDIhandler(Thread):
                             b >> 7, b & 127 ]
                 
                 self.outport.send(mido.Message('sysex', data=msg))
-
-    def sendOSC(self, msg, arg=0):
-        try:
-            self.osc.send_message(msg,arg)
-        except:
-            print('sendOSC() encountered an error.')
-            print('msg:',msg)
-            print('arg:',arg)
 
     def filterInputs(self,key,value):
         notes = []
@@ -132,9 +138,9 @@ class MIDIhandler(Thread):
             if 'osc_string' in control_channel:
                 if type(control_channel['osc_string']) == list:
                     for string in control_channel['osc_string']:
-                        self.sendOSC(string,val)
+                        self.osc.sendMessage(string,val)
                 else:
-                    self.sendOSC(control_channel['osc_string'],val)
+                    self.osc.sendMessage(control_channel['osc_string'],val)
 
     def handleNoteIn(self,msg,arg):
         arg=int(arg) # osc arguments have to be int for pythonosc
@@ -146,9 +152,9 @@ class MIDIhandler(Thread):
             if 'osc_string' in note :
                 osc_string=note['osc_string']
                 if type(osc_string) is list:
-                    for string in osc_string: self.sendOSC(string,arg=arg)
+                    for string in osc_string: self.osc.sendMessage(string,arg=arg)
                 else:
-                    self.sendOSC(osc_string,arg=arg)
+                    self.osc.sendMessage(osc_string,arg=arg)
 
             if 'updateColor' in note:
                 self.colorToUpdate=note['updateColor']
@@ -170,26 +176,6 @@ class MIDIhandler(Thread):
         listener = Thread(target=self.listen)
         listener.start()
         listener.join()
-
-
-
-class OSCHandler():
-    def __init__(self):
-        with open('settings.json', 'r') as f:
-            self.settings = json.load(f)
-
-        ip=self.settings['eos_ip']['value']
-        port=self.settings['eos_port']['value']
-
-        self.osc = udp_client.SimpleUDPClient(ip,port,timeout=10)
-
-    def sendMessage(self, msg, arg=0):
-        try:
-            self.osc.send_message(msg,arg)
-        except:
-            print('sendOSC() encountered an error.')
-            print('msg:',msg)
-            print('arg:',arg)
 
 
 
