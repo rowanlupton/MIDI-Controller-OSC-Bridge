@@ -723,7 +723,8 @@
 
         {
             "note": 112,
-            "type": "monocolor-button"            
+            "type": "monocolor-button",
+            "function": "reloadSettings"
         },
         {
             "note": 113,

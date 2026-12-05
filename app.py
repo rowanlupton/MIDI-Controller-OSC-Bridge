@@ -33,8 +33,13 @@ class MIDIhandler(Thread):
             print('no device plugged in')
             quit()
         self.osc=OSCHandler(self.settings)
-        
+
         self.colorToUpdate = False
+
+    def reloadSettings(self):
+        with open('settings.json', 'r') as f:
+            self.settings = json.load(f)
+        self.initColor()
 
     def reset(self):
         self.outport.send(mido.Message.from_bytes([0xF0, 0x47, 0x7F, 0x4F, 0x60, 0x00, 0x04, 0x00, 0x00, 0x01, 0x00, 0xF7]))
@@ -160,6 +165,9 @@ class MIDIhandler(Thread):
                 self.colorToUpdate=note['updateColor']
             elif self.colorToUpdate:
                 self.updateSettingsColor(note)
+
+            if 'function' in note and note['function'] == 'reloadSettings':
+                self.reloadSettings()
 
     def listen(self):
         for msg in self.inport:
